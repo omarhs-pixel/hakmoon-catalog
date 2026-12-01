@@ -1,0 +1,2104 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>معرض البناء والطاقة الحديث | كتالوج طلب التسعير</title>
+
+  <!-- Google Fonts: Tajawal -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+
+  <!-- PapaParse CDN for CSV Parsing -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+
+  <style>
+    :root {
+      --bg-body: #f1f5f9;
+      --bg-surface: #ffffff;
+      --dark-900: #0f172a;
+      --dark-800: #1e293b;
+      --dark-700: #334155;
+      --dark-500: #64748b;
+      --border: #e2e8f0;
+      --petrol-700: #0e5a6f;
+      --petrol-600: #0e7490;
+      --petrol-500: #0891b2;
+      --petrol-100: #cffafe;
+      --petrol-50: #ecfeff;
+      --success: #059669;
+      --success-bg: #d1fae5;
+      --whatsapp: #16a34a;
+      --whatsapp-hover: #15803d;
+      --danger: #dc2626;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.1);
+      --shadow-lg: 0 18px 40px rgba(15, 23, 42, 0.18);
+      --transition: 0.2s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background-color: var(--bg-body);
+      color: var(--dark-900);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    /* ================= HEADER ================= */
+    .site-header {
+      background: linear-gradient(135deg, var(--dark-900) 0%, var(--dark-800) 65%, var(--petrol-700) 100%);
+      color: #ffffff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: var(--shadow-md);
+      border-bottom: 2px solid var(--petrol-500);
+    }
+
+    .header-container {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--petrol-500), var(--petrol-700));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      box-shadow: 0 4px 12px rgba(8, 145, 178, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -0.2px;
+    }
+
+    .brand-text span {
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      display: block;
+    }
+
+    .search-box {
+      flex: 1 1 300px;
+      max-width: 460px;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 11px 42px 11px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      font-size: 0.95rem;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .search-box input::placeholder {
+      color: #cbd5e1;
+    }
+
+    .search-box input:focus {
+      background: #ffffff;
+      color: var(--dark-900);
+      border-color: var(--petrol-500);
+      box-shadow: 0 0 0 3px rgba(8, 145, 178, 0.25);
+    }
+
+    .search-box input:focus::placeholder {
+      color: var(--dark-500);
+    }
+
+    .search-icon {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+      font-size: 1rem;
+      opacity: 0.8;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 15px;
+      border-radius: var(--radius-sm);
+      border: none;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn-calc {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-calc:hover {
+      background: var(--petrol-500);
+      border-color: var(--petrol-500);
+      transform: translateY(-1px);
+    }
+
+    .btn-cart {
+      background: var(--petrol-500);
+      color: #ffffff;
+      position: relative;
+      box-shadow: 0 4px 12px rgba(8, 145, 178, 0.35);
+    }
+
+    .btn-cart:hover {
+      background: var(--petrol-600);
+      transform: translateY(-1px);
+    }
+
+    .cart-badge {
+      background: #ffffff;
+      color: var(--petrol-700);
+      font-size: 0.78rem;
+      font-weight: 800;
+      min-width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 6px;
+    }
+
+    /* ================= MAIN CONTAINER ================= */
+    .main-container {
+      max-width: 1360px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px 20px 50px;
+      flex: 1;
+    }
+
+    /* ================= TOOLBAR & FILTERS ================= */
+    .toolbar {
+      background: var(--bg-surface);
+      padding: 16px 20px;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border);
+      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-body);
+      color: var(--dark-700);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .filter-btn:hover {
+      border-color: var(--petrol-500);
+      color: var(--petrol-700);
+    }
+
+    .filter-btn.active {
+      background: var(--petrol-600);
+      color: #ffffff;
+      border-color: var(--petrol-600);
+      box-shadow: 0 3px 10px rgba(14, 116, 144, 0.25);
+    }
+
+    .results-meta {
+      font-size: 0.9rem;
+      color: var(--dark-500);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .data-source-tag {
+      font-size: 0.75rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--petrol-50);
+      color: var(--petrol-700);
+      border: 1px solid var(--petrol-100);
+    }
+
+    /* ================= PRODUCTS GRID ================= */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .product-card {
+      background: var(--bg-surface);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: #cbd5e1;
+    }
+
+    .product-img-wrap {
+      position: relative;
+      height: 205px;
+      background: #e2e8f0;
+      overflow: hidden;
+    }
+
+    .product-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+      display: block;
+    }
+
+    .product-card:hover .product-img-wrap img {
+      transform: scale(1.04);
+    }
+
+    .category-tag {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(15, 23, 42, 0.82);
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+    }
+
+    .status-badge {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      background: var(--success-bg);
+      color: var(--success);
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(5, 150, 105, 0.25);
+    }
+
+    .product-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 10px;
+    }
+
+    .product-sku {
+      font-size: 0.78rem;
+      color: var(--petrol-700);
+      font-weight: 700;
+      background: var(--petrol-50);
+      align-self: flex-start;
+      padding: 2px 8px;
+      border-radius: 6px;
+      letter-spacing: 0.3px;
+    }
+
+    .product-title {
+      font-size: 1.03rem;
+      font-weight: 800;
+      color: var(--dark-900);
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      min-height: 2.8em;
+    }
+
+    .product-controls {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .qty-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .qty-row label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--dark-700);
+    }
+
+    .qty-input {
+      width: 90px;
+      padding: 6px 10px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--dark-900);
+      outline: none;
+    }
+
+    .qty-input:focus {
+      border-color: var(--petrol-500);
+    }
+
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 8px;
+    }
+
+    .btn-specs {
+      background: var(--bg-body);
+      color: var(--dark-800);
+      border: 1px solid var(--border);
+      padding: 9px 10px;
+      font-size: 0.85rem;
+    }
+
+    .btn-specs:hover {
+      background: #e2e8f0;
+    }
+
+    .btn-add-quote {
+      background: var(--dark-800);
+      color: #ffffff;
+      padding: 9px 10px;
+      font-size: 0.85rem;
+    }
+
+    .btn-add-quote:hover {
+      background: var(--petrol-600);
+    }
+
+    /* ================= EMPTY & LOADING STATES ================= */
+    .state-box {
+      grid-column: 1 / -1;
+      background: var(--bg-surface);
+      border: 1px dashed #cbd5e1;
+      border-radius: var(--radius-md);
+      padding: 50px 20px;
+      text-align: center;
+      color: var(--dark-500);
+    }
+
+    .state-box h3 {
+      color: var(--dark-800);
+      margin-bottom: 6px;
+      font-size: 1.15rem;
+    }
+
+    /* ================= PAGINATION ================= */
+    .pagination {
+      margin-top: 32px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .page-btn {
+      min-width: 38px;
+      height: 38px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--dark-800);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .page-btn:hover:not(:disabled) {
+      border-color: var(--petrol-500);
+      color: var(--petrol-700);
+    }
+
+    .page-btn.active {
+      background: var(--petrol-600);
+      color: #ffffff;
+      border-color: var(--petrol-600);
+    }
+
+    .page-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .page-ellipsis {
+      padding: 0 6px;
+      color: var(--dark-500);
+      font-weight: 700;
+    }
+
+    /* ================= MODALS ================= */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(3px);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--bg-surface);
+      width: 100%;
+      max-width: 580px;
+      max-height: 90vh;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: modalFadeIn 0.2s ease;
+    }
+
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-header {
+      background: var(--dark-900);
+      color: #ffffff;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--petrol-500);
+    }
+
+    .modal-header h2 {
+      font-size: 1.12rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .close-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+
+    .close-btn:hover {
+      background: var(--danger);
+    }
+
+    .modal-body {
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--dark-800);
+    }
+
+    .form-control {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 0.95rem;
+      color: var(--dark-900);
+      background: #ffffff;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .form-control:focus {
+      border-color: var(--petrol-500);
+      box-shadow: 0 0 0 3px rgba(8, 145, 178, 0.15);
+    }
+
+    .calc-result-card {
+      background: linear-gradient(135deg, var(--petrol-50) 0%, #f8fafc 100%);
+      border: 1px solid var(--petrol-100);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .result-metric {
+      background: #ffffff;
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+    }
+
+    .result-metric span {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--dark-500);
+      font-weight: 600;
+    }
+
+    .result-metric strong {
+      display: block;
+      font-size: 1.15rem;
+      color: var(--petrol-700);
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    .result-metric.highlight {
+      border-color: var(--petrol-500);
+      background: var(--petrol-600);
+      color: #ffffff;
+    }
+
+    .result-metric.highlight span {
+      color: var(--petrol-100);
+    }
+
+    .result-metric.highlight strong {
+      color: #ffffff;
+    }
+
+    /* Solar Appliances List */
+    .appliances-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .appliance-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      gap: 10px;
+    }
+
+    .appliance-info strong {
+      display: block;
+      font-size: 0.95rem;
+      color: var(--dark-900);
+    }
+
+    .appliance-info span {
+      font-size: 0.8rem;
+      color: var(--dark-500);
+      font-weight: 600;
+    }
+
+    .stepper {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stepper-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--dark-900);
+      font-size: 1.1rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+
+    .stepper-btn:hover {
+      background: var(--petrol-600);
+      color: #ffffff;
+      border-color: var(--petrol-600);
+    }
+
+    .stepper-val {
+      min-width: 28px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    .btn-primary-full {
+      width: 100%;
+      padding: 12px 16px;
+      background: var(--petrol-600);
+      color: #ffffff;
+      font-size: 0.98rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .btn-primary-full:hover {
+      background: var(--petrol-700);
+    }
+
+    /* Specs Modal Content */
+    .specs-img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+    }
+
+    .specs-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .specs-list li {
+      background: #f8fafc;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border-right: 3px solid var(--petrol-500);
+      font-size: 0.92rem;
+      color: var(--dark-800);
+    }
+
+    /* ================= QUOTE DRAWER ================= */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(2px);
+      z-index: 250;
+      display: none;
+    }
+
+    .drawer-backdrop.open {
+      display: block;
+    }
+
+    .quote-drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100vh;
+      width: 100%;
+      max-width: 440px;
+      background: var(--bg-surface);
+      z-index: 260;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      transform: translateX(-105%);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .quote-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      background: var(--dark-900);
+      color: #ffffff;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--petrol-500);
+    }
+
+    .drawer-header h2 {
+      font-size: 1.1rem;
+      font-weight: 800;
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .cart-items {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .cart-item {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .cart-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .cart-item-title {
+      font-weight: 800;
+      font-size: 0.93rem;
+      color: var(--dark-900);
+    }
+
+    .cart-item-meta {
+      font-size: 0.8rem;
+      color: var(--dark-500);
+      line-height: 1.45;
+    }
+
+    .cart-item-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 4px;
+    }
+
+    .remove-item-btn {
+      background: none;
+      border: none;
+      color: var(--danger);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .remove-item-btn:hover {
+      text-decoration: underline;
+    }
+
+    .customer-form {
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .customer-form h3 {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--dark-800);
+    }
+
+    .drawer-footer {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .btn-whatsapp {
+      width: 100%;
+      padding: 13px 16px;
+      background: var(--whatsapp);
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 800;
+      border-radius: var(--radius-sm);
+      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.28);
+    }
+
+    .btn-whatsapp:hover {
+      background: var(--whatsapp-hover);
+    }
+
+    .btn-clear-cart {
+      background: transparent;
+      color: var(--dark-500);
+      font-size: 0.84rem;
+      padding: 6px;
+    }
+
+    .btn-clear-cart:hover {
+      color: var(--danger);
+    }
+
+    /* ================= TOAST ================= */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--dark-900);
+      color: #ffffff;
+      padding: 12px 18px;
+      border-radius: var(--radius-sm);
+      border-right: 4px solid var(--petrol-500);
+      box-shadow: var(--shadow-lg);
+      font-weight: 700;
+      font-size: 0.9rem;
+      z-index: 400;
+      opacity: 0;
+      transform: translateY(16px);
+      pointer-events: none;
+      transition: 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ================= FOOTER ================= */
+    .site-footer {
+      background: var(--dark-900);
+      color: #94a3b8;
+      text-align: center;
+      padding: 18px 20px;
+      font-size: 0.86rem;
+      border-top: 2px solid var(--dark-800);
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 768px) {
+      .header-container {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .brand {
+        justify-content: space-between;
+      }
+
+      .search-box {
+        max-width: 100%;
+        flex: none;
+      }
+
+      .header-actions {
+        justify-content: space-between;
+      }
+
+      .header-actions .btn {
+        flex: 1;
+        font-size: 0.82rem;
+        padding: 9px 10px;
+      }
+
+      .form-grid,
+      .calc-result-card {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= HEADER ================= -->
+  <header class="site-header">
+    <div class="header-container">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🏗️</div>
+        <div class="brand-text">
+          <h1>معرض البناء والطاقة الحديث</h1>
+          <span>أدوات صحية • إنارة • سيراميك وبورسلان • طاقة شمسية</span>
+        </div>
+      </div>
+
+      <div class="search-box">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="ابحث باسم المنتج أو كود الصنف (SKU)..."
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="header-actions">
+        <button class="btn btn-calc" onclick="openModal('ceramicModal')">
+          📐 حاسبة السيراميك
+        </button>
+        <button class="btn btn-calc" onclick="openModal('solarModal')">
+          ☀️ حاسبة الطاقة
+        </button>
+        <button class="btn btn-cart" onclick="toggleDrawer(true)">
+          📋 سلة التسعير
+          <span class="cart-badge" id="cartCountBadge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main class="main-container">
+    <!-- Category Filters & Results Info -->
+    <section class="toolbar" aria-label="تصفية الأقسام">
+      <div class="filter-pills" id="categoryFilters">
+        <button class="filter-btn active" data-category="الكل">الكل</button>
+        <button class="filter-btn" data-category="أدوات صحية">أدوات صحية</button>
+        <button class="filter-btn" data-category="إنارة">إنارة</button>
+        <button class="filter-btn" data-category="سيراميك وبورسلان">سيراميك وبورسلان</button>
+        <button class="filter-btn" data-category="طاقة شمسية">طاقة شمسية</button>
+      </div>
+
+      <div class="results-meta">
+        <span id="resultsCount">جاري التحميل...</span>
+        <span class="data-source-tag" id="dataSourceTag">بيانات تجريبية</span>
+      </div>
+    </section>
+
+    <!-- Products Grid -->
+    <section class="products-grid" id="productsGrid" aria-live="polite"></section>
+
+    <!-- Smart Pagination -->
+    <nav class="pagination" id="pagination" aria-label="التنقل بين الصفحات"></nav>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    © <span id="currentYear"></span> معرض البناء والطاقة الحديث — جميع الأصناف متوفرة لطلب التسعير الفوري عبر واتساب.
+  </footer>
+
+  <!-- ================= MODAL: PRODUCT SPECS ================= -->
+  <div class="modal-overlay" id="specsModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 id="specsModalTitle">المواصفات الفنية</h2>
+        <button class="close-btn" onclick="closeModal('specsModal')" aria-label="إغلاق">&times;</button>
+      </div>
+      <div class="modal-body" id="specsModalBody"></div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: CERAMIC CALCULATOR ================= -->
+  <div class="modal-overlay" id="ceramicModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2>📐 حاسبة السيراميك والبورسلان الذكية</h2>
+        <button class="close-btn" onclick="closeModal('ceramicModal')" aria-label="إغلاق">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="roomLength">طول الغرفة (بالمتر)</label>
+            <input type="number" id="roomLength" class="form-control" min="0.1" step="0.1" value="5" oninput="calculateCeramic()" />
+          </div>
+          <div class="form-group">
+            <label for="roomWidth">عرض الغرفة (بالمتر)</label>
+            <input type="number" id="roomWidth" class="form-control" min="0.1" step="0.1" value="4" oninput="calculateCeramic()" />
+          </div>
+          <div class="form-group">
+            <label for="tileSize">مقاس البلاطة (سم)</label>
+            <select id="tileSize" class="form-control" onchange="onTileSizeChange()">
+              <option value="60×60">60 × 60 سم</option>
+              <option value="80×80">80 × 80 سم</option>
+              <option value="60×120">60 × 120 سم</option>
+              <option value="30×60">30 × 60 سم</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="boxCoverage">تغطية الكرتون (م² / كرتون)</label>
+            <input type="number" id="boxCoverage" class="form-control" min="0.5" step="0.01" value="1.44" oninput="calculateCeramic()" />
+          </div>
+        </div>
+
+        <div class="calc-result-card">
+          <div class="result-metric">
+            <span>المساحة الصافية</span>
+            <strong id="cerNetArea">20.00 م²</strong>
+          </div>
+          <div class="result-metric">
+            <span>نسبة الهدر للقص (10%)</span>
+            <strong id="cerWasteArea">2.00 م²</strong>
+          </div>
+          <div class="result-metric highlight">
+            <span>المساحة الإجمالية المطلوبة</span>
+            <strong id="cerTotalArea">22.00 م²</strong>
+          </div>
+          <div class="result-metric highlight">
+            <span>عدد الكراتين التقديري</span>
+            <strong id="cerBoxesCount">16 كرتون</strong>
+          </div>
+        </div>
+
+        <button class="btn btn-primary-full" onclick="addCeramicToCart()">
+          ➕ أضف هذه الكمية لقائمة التسعير
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: SOLAR CALCULATOR ================= -->
+  <div class="modal-overlay" id="solarModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2>☀️ حاسبة منظومة الطاقة الشمسية الذكية</h2>
+        <button class="close-btn" onclick="closeModal('solarModal')" aria-label="إغلاق">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="appliances-list" id="solarAppliancesList"></div>
+
+        <div class="calc-result-card">
+          <div class="result-metric">
+            <span>مجموع الأحمال المتزامنة</span>
+            <strong id="solarTotalWatts">0 واط</strong>
+          </div>
+          <div class="result-metric highlight">
+            <span>قدرة الإنفرتر المقترحة</span>
+            <strong id="solarInverter">—</strong>
+          </div>
+          <div class="result-metric highlight">
+            <span>عدد الألواح (550 واط)</span>
+            <strong id="solarPanels">—</strong>
+          </div>
+          <div class="result-metric">
+            <span>سعة البطاريات المقترحة</span>
+            <strong id="solarBatteries">—</strong>
+          </div>
+        </div>
+
+        <button class="btn btn-primary-full" onclick="addSolarToCart()">
+          ➕ أضف المنظومة المقترحة لقائمة التسعير
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= QUOTE CART DRAWER ================= -->
+  <div class="drawer-backdrop" id="drawerBackdrop" onclick="toggleDrawer(false)"></div>
+  <aside class="quote-drawer" id="quoteDrawer" aria-label="قائمة طلب التسعير">
+    <div class="drawer-header">
+      <h2>📋 قائمة طلب التسعير</h2>
+      <button class="close-btn" onclick="toggleDrawer(false)" aria-label="إغلاق">&times;</button>
+    </div>
+
+    <div class="drawer-body">
+      <div class="cart-items" id="cartItemsContainer"></div>
+
+      <div class="customer-form">
+        <h3>بيانات العميل</h3>
+        <div class="form-group">
+          <label for="custName">الاسم الكامل *</label>
+          <input type="text" id="custName" class="form-control" placeholder="مثال: أحمد المحمد" />
+        </div>
+        <div class="form-group">
+          <label for="custCity">المدينة / العنوان *</label>
+          <input type="text" id="custCity" class="form-control" placeholder="مثال: دمشق - المزة" />
+        </div>
+        <div class="form-group">
+          <label for="custNotes">ملاحظات إضافية (اختياري)</label>
+          <textarea id="custNotes" class="form-control" rows="2" placeholder="توقيت التسليم المفضل، استفسارات فنية..."></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="drawer-footer">
+      <button class="btn btn-whatsapp" onclick="sendWhatsAppQuote()">
+        💬 إرسال القائمة عبر واتساب للتسعير
+      </button>
+      <button class="btn btn-clear-cart" onclick="clearCart()">
+        تفريغ القائمة
+      </button>
+    </div>
+  </aside>
+
+  <!-- ================= TOAST NOTIFICATION ================= -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ================= APPLICATION SCRIPT ================= -->
+  <script>
+    /* =========================================================================
+       إعدادات النظام الأساسية (قم بالتعديل هنا)
+       ========================================================================= */
+    const GOOGLE_SHEET_CSV_URL = ""; // ضع رابط Google Sheets المنشور بصيغة CSV هنا
+    const WHATSAPP_NUMBER = "963900000000"; // رقم الواتساب بصيغة دولية بدون + أو 00
+    const ITEMS_PER_PAGE = 12; // عدد المنتجات في كل صفحة لضمان السرعة مع +2000 منتج
+
+    /* =========================================================================
+       صورة بديلة تلقائية (SVG) في حال تعذر تحميل صورة أي منتج
+       ========================================================================= */
+    const FALLBACK_IMAGE =
+      "data:image/svg+xml;charset=UTF-8," +
+      encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400">
+          <rect width="600" height="400" fill="#e2e8f0"/>
+          <rect x="230" y="130" width="140" height="100" rx="12" fill="#cbd5e1"/>
+          <circle cx="270" cy="165" r="14" fill="#94a3b8"/>
+          <path d="M245 215 L290 175 L320 200 L345 180 L360 215 Z" fill="#64748b"/>
+          <text x="300" y="270" font-family="sans-serif" font-size="18" fill="#475569" text-anchor="middle">صورة المنتج غير متوفرة</text>
+        </svg>`
+      );
+
+    /* =========================================================================
+       البيانات التجريبية المدمجة (16 منتجاً: 4 منتجات لكل قسم)
+       تعمل تلقائياً عندما يكون GOOGLE_SHEET_CSV_URL فارغاً
+       ========================================================================= */
+    const DEMO_PRODUCTS = [
+      // --- 1. أدوات صحية (4 منتجات) ---
+      {
+        sku: "SAN-101",
+        name: "خلاط مغسلة عالي كروم إيطالي تصميم مودرن",
+        category: "أدوات صحية",
+        image: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=600&q=75",
+        specs: "قلب سيراميك 35مم ألماني | نحاس صافي مقاوم للصدأ | طلاء كروم ثلاثي الطبقات | كفالة 5 سنوات",
+        description: "خلاط مغسلة بتصميم هندسي انسيابي يوفر تدفق مياه ناعم وموفر للاستهلاك، مناسب للمغاسل الرخامية والحوضية."
+      },
+      {
+        sku: "SAN-102",
+        name: "طقم مرحاض معلق مخفي مع سيفون جداري صامت",
+        category: "أدوات صحية",
+        image: "https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&fit=crop&w=600&q=75",
+        specs: "بورسلان صحي مضاد للبكتيريا | غطاء هيدروليك إغلاق هادئ | نظام شطف بدون حواف Rimless | يتحمل حتى 400 كغ",
+        description: "مرحاض معلق عصري يسهل تنظيف الأرضيات ويوفر مساحة إضافية في الحمام مع نظام طرد مياه مزدوج."
+      },
+      {
+        sku: "SAN-103",
+        name: "عمود دوش مطري أسود مطفي مع سماعة يدوية",
+        category: "أدوات صحية",
+        image: "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=600&q=75",
+        specs: "رأس مطري 25×25 سم | طلاء حراري أسود مقاوم للتكلس | محول 3 وضعيات | ضغط تشغيل من 1 إلى 5 بار",
+        description: "مجموعة استحمام فاخرة تضفي لمسة معمارية راقية للحمامات الحديثة مع فتحات سيليكون سهلة التنظيف."
+      },
+      {
+        sku: "SAN-104",
+        name: "مغسلة خزانة PVC مقاوم للماء مع مرآة LED",
+        category: "أدوات صحية",
+        image: "https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=600&q=75",
+        specs: "عرض 80 سم | حوض سيراميك ناصع | مفاصل ستانلس ستيل Soft-Close | مرآة بلمس ذكي وإضاءة خلفية",
+        description: "وحدة مغسلة متكاملة مقاومة تماماً للرطوبة والتقشر مع مساحة تخزين عملية للأدوات الشخصية."
+      },
+
+      // --- 2. إنارة (4 منتجات) ---
+      {
+        sku: "LGT-201",
+        name: "سبوت لايت LED غاطس مضاد للتوهج 12 واط",
+        category: "إنارة",
+        image: "https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=600&q=75",
+        specs: "القدرة: 12W | درجة اللون: 3000K ورم لايت | معامل وضوح الألوان CRI > 90 | هيكل ألمنيوم للتبريد",
+        description: "إنارة سقفية موجهة ومريحة للعين (Anti-Glare) مثالية لغرف المعيشة والمعارض التجارية."
+      },
+      {
+        sku: "LGT-202",
+        name: "ثريا خطية مودرن LED ألمنيوم أسود للصالات",
+        category: "إنارة",
+        image: "https://images.unsplash.com/photo-1540932239986-30128078f3c5?auto=format&fit=crop&w=600&q=75",
+        specs: "الطول: 120 سم | القدرة: 36W | ثلاث درجات إضاءة بالتحكم | ارتفاع تعليق قابل للتعديل حتى 1.5 متر",
+        description: "قطعة إنارة ديكورية ذات خطوط هندسية نظيفة تناسب طاولات الطعام والمكاتب الإدارية."
+      },
+      {
+        sku: "LGT-203",
+        name: "كشاف واجهات خارجي LED مقاوم للماء 100 واط",
+        category: "إنارة",
+        image: "https://images.unsplash.com/photo-1565814329452-e1efa11c5b89?auto=format&fit=crop&w=600&q=75",
+        specs: "معيار الحماية: IP66 | تدفق ضوئي: 11000 لومن | زجاج مقسى | يعمل بجهد 165-265 فولت",
+        description: "كشاف عالي الكفاءة مصمم لتحمل الظروف الجوية القاسية لإنارة الحدائق، المستودعات، والواجهات."
+      },
+      {
+        sku: "LGT-204",
+        name: "بروفايل ألمنيوم مخفي مع شريط LED ناعم 24 فولت",
+        category: "إنارة",
+        image: "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=600&q=75",
+        specs: "كثافة 120 ليد/متر | غطاء حليبي مانع للنقاط الضوئية | طول القضيب 2 متر | متوفر دافئ وشمسي",
+        description: "حل إنارة معماري خطي للجدران والأسقف الجبسية يمنح توزيعاً ضوئياً متجانساً وهادئاً."
+      },
+
+      // --- 3. سيراميك وبورسلان (4 منتجات) ---
+      {
+        sku: "CER-301",
+        name: "بورسلان أرضيات كالاكاتا أبيض بعروق رمادية 60×120",
+        category: "سيراميك وبورسلان",
+        image: "https://images.unsplash.com/photo-1615971677499-546d59014c87?auto=format&fit=crop&w=600&q=75",
+        specs: "المقاس: 60×120 سم | قص ليزر (Rectified) | سطح لامع (Full Polished) | سماكة 9.5 مم | تغطية الكرتون 1.44 م²",
+        description: "بورسلان فاخر يحاكي الرخام الإيطالي الطبيعي بامتصاص ماء أقل من 0.5% ومقاومة عالية للخدش."
+      },
+      {
+        sku: "CER-302",
+        name: "بورسلان باركيه خشبي مطفي مقاوم للانزلاق 20×120",
+        category: "سيراميك وبورسلان",
+        image: "https://images.unsplash.com/photo-1581858726788-75bc0f6a952d?auto=format&fit=crop&w=600&q=75",
+        specs: "المقاس: 20×120 سم | ملمس خشب البلوط الطبيعي | معامل مقاومة انزلاق R10 | مناسب للداخل والشرفات",
+        description: "يجمع بين دفء الخشب الطبيعي ومتانة البورسلان المقاوم للماء والرطوبة دون الحاجة لصيانة دورية."
+      },
+      {
+        sku: "CER-303",
+        name: "سيراميك جدران مطابخ وحمامات بيج رملي 30×60",
+        category: "سيراميك وبورسلان",
+        image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=75",
+        specs: "المقاس: 30×60 سم | سطح ساتان سهل التنظيف | نخب أول | تغطية الكرتون 1.44 م²",
+        description: "تصميم هادئ ومتناسق للجدران الداخلية يعكس الإضاءة بنعومة ويمنح اتساعاً بصرياً للمكان."
+      },
+      {
+        sku: "CER-304",
+        name: "بورسلان خرساني رمادي صناعي مطفي 80×80",
+        category: "سيراميك وبورسلان",
+        image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=600&q=75",
+        specs: "المقاس: 80×80 سم | طراز مودرن إندستريال | مقاوم للاحتكاك العالي (PEI 4) | قص ليزر دقيق",
+        description: "خيار مثالي للمساحات التجارية الواسعة والصالات العصرية بفضل متانته الفائقة وسهولة صيانته."
+      },
+
+      // --- 4. طاقة شمسية (4 منتجات) ---
+      {
+        sku: "SOL-401",
+        name: "لوح شمسي أحادي البلورة N-Type ثنائي الوجه 550 واط",
+        category: "طاقة شمسية",
+        image: "https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=600&q=75",
+        specs: "القدرة: 550W | كفاءة الخلية: 22.3% | تقنية Half-Cut Bifacial | إطار ألمنيوم مؤكسد | كفالة أداء 25 سنة",
+        description: "لوح عالي الإنتاجية حتى في الأجواء الغائمة والحرارة المرتفعة مع معامل فقدان حراري منخفض."
+      },
+      {
+        sku: "SOL-402",
+        name: "إنفرتر هجين MPPT قدرة 5.5 كيلوواط (48 فولت)",
+        category: "طاقة شمسية",
+        image: "https://images.unsplash.com/photo-1558449028-b53a39d100fc?auto=format&fit=crop&w=600&q=75",
+        specs: "قدرة الخرج: 5500W موجة جيبية نقية | منظم شحن MPPT 100A | يعمل مع وبدون بطارية | منفذ Wi-Fi للمراقبة",
+        description: "إنفرتر ذكي يدعم التشغيل المتزامن من الألواح والشبكة مع حماية متكاملة ضد زيادة الحمل وقصر الدارة."
+      },
+      {
+        sku: "SOL-403",
+        name: "بطارية ليثيوم LiFePO4 جدارية 48 فولت 100 أمبير (5.12 kWh)",
+        category: "طاقة شمسية",
+        image: "https://images.unsplash.com/photo-1620714223084-8fcacc6dfd8d?auto=format&fit=crop&w=600&q=75",
+        specs: "السعة: 5.12 كيلوواط ساعي | عمر افتراضي > 6000 دورة | نظام BMS ذكي | متوافقة مع أغلب الإنفرترات",
+        description: "بطارية ليثيوم فوسفات الحديد آمنة وعالية الكفاءة، تدعم التفريغ العميق والشحن السريع للمنازل."
+      },
+      {
+        sku: "SOL-404",
+        name: "قاعدة تثبيت ألمنيوم مجلفن للألواح الشمسية مع طقم حماية DC",
+        category: "طاقة شمسية",
+        image: "https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=600&q=75",
+        specs: "تتحمل سرعة رياح حتى 130 كم/س | براغي ستانلس ستيل 304 | تشمل قاطع DC ومانع صواعق SPD",
+        description: "هيكل تثبيت هندسي مقاوم للصدأ مع علبة حماية متكاملة لضمان أمان واستقرار المنظومة الشمسية."
+      }
+    ];
+
+    /* =========================================================================
+       قائمة الأجهزة في حاسبة الطاقة الشمسية
+       ========================================================================= */
+    const SOLAR_APPLIANCES = [
+      { id: "fridge", name: "براد منزلي", watts: 150, count: 1 },
+      { id: "washer", name: "غسالة أوتوماتيك", watts: 500, count: 0 },
+      { id: "tv", name: "تلفاز LED", watts: 100, count: 1 },
+      { id: "lights", name: "إنارة منزلية (مجموعة)", watts: 150, count: 1 },
+      { id: "ac", name: "مكيف إنفرتر 1 طن", watts: 1000, count: 0 },
+      { id: "fan", name: "مروحة كهربائية", watts: 70, count: 1 }
+    ];
+
+    /* =========================================================================
+       حالة التطبيق (State)
+       ========================================================================= */
+    let allProducts = [];
+    let filteredProducts = [];
+    let currentCategory = "الكل";
+    let searchQuery = "";
+    let currentPage = 1;
+    let cart = [];
+
+    const CART_STORAGE_KEY = "modern_build_energy_quote_cart_v1";
+
+    /* =========================================================================
+       تهيئة التطبيق عند تحميل الصفحة
+       ========================================================================= */
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("currentYear").textContent = new Date().getFullYear();
+      loadCartFromStorage();
+      setupEventListeners();
+      renderSolarAppliances();
+      calculateCeramic();
+      calculateSolar();
+      loadCatalogData();
+    });
+
+    function setupEventListeners() {
+      // البحث الفوري مع Debounce لأداء ممتاز مع +2000 منتج
+      let searchTimer = null;
+      document.getElementById("searchInput").addEventListener("input", (e) => {
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(() => {
+          searchQuery = e.target.value.trim().toLowerCase();
+          currentPage = 1;
+          applyFiltersAndRender();
+        }, 180);
+      });
+
+      // أزرار تصفية الأقسام
+      document.getElementById("categoryFilters").addEventListener("click", (e) => {
+        const btn = e.target.closest(".filter-btn");
+        if (!btn) return;
+        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentCategory = btn.dataset.category;
+        currentPage = 1;
+        applyFiltersAndRender();
+      });
+
+      // إغلاق النوافذ المنبثقة عند الضغط على الخلفية أو زر Escape
+      document.querySelectorAll(".modal-overlay").forEach((overlay) => {
+        overlay.addEventListener("click", (e) => {
+          if (e.target === overlay) overlay.classList.remove("open");
+        });
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          document.querySelectorAll(".modal-overlay.open").forEach((m) => m.classList.remove("open"));
+          toggleDrawer(false);
+        }
+      });
+    }
+
+    /* =========================================================================
+       تحميل البيانات (من Google Sheets CSV عبر PapaParse أو البيانات التجريبية)
+       ========================================================================= */
+    function loadCatalogData() {
+      const grid = document.getElementById("productsGrid");
+      const sourceTag = document.getElementById("dataSourceTag");
+
+      if (!GOOGLE_SHEET_CSV_URL || GOOGLE_SHEET_CSV_URL.trim() === "") {
+        allProducts = DEMO_PRODUCTS;
+        sourceTag.textContent = "وضع العرض التجريبي (16 منتج)";
+        applyFiltersAndRender();
+        return;
+      }
+
+      grid.innerHTML = `<div class="state-box"><h3>⏳ جاري تحميل الكتالوج من Google Sheets...</h3><p>يرجى الانتظار لحظات.</p></div>`;
+      sourceTag.textContent = "متصل بـ Google Sheets";
+
+      Papa.parse(GOOGLE_SHEET_CSV_URL.trim(), {
+        download: true,
+        header: true,
+        skipEmptyLines: true,
+        complete: function (results) {
+          const parsed = (results.data || [])
+            .map((row, idx) => normalizeRow(row, idx))
+            .filter((item) => item.name !== "");
+
+          if (parsed.length > 0) {
+            allProducts = parsed;
+            sourceTag.textContent = `كتالوج مباشر (${parsed.length.toLocaleString("ar-EG")} منتج)`;
+          } else {
+            allProducts = DEMO_PRODUCTS;
+            sourceTag.textContent = "بيانات تجريبية (ملف CSV فارغ)";
+            showToast("لم يتم العثور على صفوف صالحة في CSV، تم تحميل البيانات التجريبية.");
+          }
+          applyFiltersAndRender();
+        },
+        error: function () {
+          allProducts = DEMO_PRODUCTS;
+          sourceTag.textContent = "بيانات تجريبية (تعذر جلب CSV)";
+          showToast("تعذر الاتصال بملف Google Sheets، تم التبديل للبيانات التجريبية.");
+          applyFiltersAndRender();
+        }
+      });
+    }
+
+    function normalizeRow(row, idx) {
+      // دعم مرن لأسماء الأعمدة (إنجليزية أو عربية)
+      const getVal = (keys) => {
+        for (const k of keys) {
+          if (row[k] !== undefined && String(row[k]).trim() !== "") {
+            return String(row[k]).trim();
+          }
+        }
+        return "";
+      };
+
+      return {
+        sku: getVal(["sku", "SKU", "كود الصنف", "الكود"]) || `PRD-${1000 + idx}`,
+        name: getVal(["name", "Name", "اسم المنتج", "الاسم"]),
+        category: getVal(["category", "Category", "القسم"]) || "أدوات صحية",
+        image: getVal(["image", "Image", "رابط الصورة", "الصورة"]) || FALLBACK_IMAGE,
+        specs: getVal(["specs", "Specs", "المواصفات"]),
+        description: getVal(["description", "Description", "الوصف"])
+      };
+    }
+
+    /* =========================================================================
+       التصفية والعرض والتصفح الذكي (Pagination)
+       ========================================================================= */
+    function applyFiltersAndRender() {
+      filteredProducts = allProducts.filter((item) => {
+        const matchCat =
+          currentCategory === "الكل" ||
+          item.category.trim() === currentCategory;
+
+        if (!matchCat) return false;
+        if (!searchQuery) return true;
+
+        return (
+          item.name.toLowerCase().includes(searchQuery) ||
+          item.sku.toLowerCase().includes(searchQuery) ||
+          item.category.toLowerCase().includes(searchQuery)
+        );
+      });
+
+      const totalPages = Math.max(1, Math.ceil(filteredProducts.length / ITEMS_PER_PAGE));
+      if (currentPage > totalPages) currentPage = totalPages;
+
+      document.getElementById("resultsCount").textContent =
+        `عرض ${filteredProducts.length.toLocaleString("ar-EG")} منتج`;
+
+      renderProductsPage();
+      renderPagination(totalPages);
+    }
+
+    function renderProductsPage() {
+      const grid = document.getElementById("productsGrid");
+
+      if (filteredProducts.length === 0) {
+        grid.innerHTML = `
+          <div class="state-box">
+            <h3>لا توجد منتجات مطابقة لبحثك</h3>
+            <p>جرّب البحث بكلمة أخرى أو اختر قسماً مختلفاً من الأعلى.</p>
+          </div>`;
+        return;
+      }
+
+      const start = (currentPage - 1) * ITEMS_PER_PAGE;
+      const pageItems = filteredProducts.slice(start, start + ITEMS_PER_PAGE);
+
+      const html = pageItems
+        .map((p, index) => {
+          const safeSku = escapeHtml(p.sku);
+          const safeName = escapeHtml(p.name);
+          const safeCat = escapeHtml(p.category);
+          const safeImg = escapeHtml(p.image || FALLBACK_IMAGE);
+          const globalIndex = start + index;
+
+          return `
+            <article class="product-card">
+              <div class="product-img-wrap">
+                <img
+                  src="${safeImg}"
+                  alt="${safeName}"
+                  loading="lazy"
+                  onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}';"
+                />
+                <span class="category-tag">${safeCat}</span>
+                <span class="status-badge">✓ متوفر للتسعير</span>
+              </div>
+
+              <div class="product-body">
+                <span class="product-sku">SKU: ${safeSku}</span>
+                <h3 class="product-title" title="${safeName}">${safeName}</h3>
+
+                <div class="product-controls">
+                  <div class="qty-row">
+                    <label for="qty-${globalIndex}">الكمية المطلوبة:</label>
+                    <input
+                      type="number"
+                      id="qty-${globalIndex}"
+                      class="qty-input"
+                      min="1"
+                      value="1"
+                    />
+                  </div>
+                  <div class="card-actions">
+                    <button class="btn btn-specs" onclick="openSpecsModal(${globalIndex})">
+                      ℹ️ المواصفات
+                    </button>
+                    <button class="btn btn-add-quote" onclick="addProductToCart(${globalIndex})">
+                      ➕ أضف للتسعير
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+
+      grid.innerHTML = html;
+    }
+
+    function renderPagination(totalPages) {
+      const container = document.getElementById("pagination");
+      if (totalPages <= 1) {
+        container.innerHTML = "";
+        return;
+      }
+
+      const pages = [];
+      pages.push(1);
+      if (currentPage > 3) pages.push("...");
+
+      for (let i = Math.max(2, currentPage - 1); i <= Math.min(totalPages - 1, currentPage + 1); i++) {
+        pages.push(i);
+      }
+
+      if (currentPage < totalPages - 2) pages.push("...");
+      if (totalPages > 1) pages.push(totalPages);
+
+      let html = `
+        <button class="page-btn" ${currentPage === 1 ? "disabled" : ""} onclick="goToPage(${currentPage - 1})">
+          السابق
+        </button>
+      `;
+
+      pages.forEach((p) => {
+        if (p === "...") {
+          html += `<span class="page-ellipsis">...</span>`;
+        } else {
+          html += `
+            <button class="page-btn ${p === currentPage ? "active" : ""}" onclick="goToPage(${p})">
+              ${p}
+            </button>
+          `;
+        }
+      });
+
+      html += `
+        <button class="page-btn" ${currentPage === totalPages ? "disabled" : ""} onclick="goToPage(${currentPage + 1})">
+          التالي
+        </button>
+      `;
+
+      container.innerHTML = html;
+    }
+
+    function goToPage(page) {
+      currentPage = page;
+      renderProductsPage();
+      const totalPages = Math.max(1, Math.ceil(filteredProducts.length / ITEMS_PER_PAGE));
+      renderPagination(totalPages);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /* =========================================================================
+       نافذة المواصفات الفنية
+       ========================================================================= */
+    function openSpecsModal(filteredIndex) {
+      const product = filteredProducts[filteredIndex];
+      if (!product) return;
+
+      document.getElementById("specsModalTitle").textContent = product.name;
+
+      const specsItems = product.specs
+        ? product.specs
+            .split("|")
+            .map((s) => s.trim())
+            .filter(Boolean)
+            .map((s) => `<li>${escapeHtml(s)}</li>`)
+            .join("")
+        : `<li>المواصفات التفصيلية متوفرة عند طلب التسعير.</li>`;
+
+      document.getElementById("specsModalBody").innerHTML = `
+        <img
+          class="specs-img"
+          src="${escapeHtml(product.image || FALLBACK_IMAGE)}"
+          alt="${escapeHtml(product.name)}"
+          onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}';"
+        />
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <span class="product-sku">SKU: ${escapeHtml(product.sku)}</span>
+          <span class="data-source-tag">${escapeHtml(product.category)}</span>
+          <span class="status-badge" style="position:static;">✓ متوفر للتسعير</span>
+        </div>
+        ${product.description ? `<p style="color:var(--dark-700); font-size:0.95rem;">${escapeHtml(product.description)}</p>` : ""}
+        <div>
+          <h4 style="margin-bottom:8px; color:var(--dark-900);">المواصفات الفنية:</h4>
+          <ul class="specs-list">${specsItems}</ul>
+        </div>
+        <button class="btn btn-primary-full" onclick="addProductToCart(${filteredIndex}); closeModal('specsModal');">
+          ➕ أضف هذا الصنف لقائمة التسعير
+        </button>
+      `;
+
+      openModal("specsModal");
+    }
+
+    /* =========================================================================
+       الحاسبة الأولى: حاسبة السيراميك الذكية
+       ========================================================================= */
+    let lastCeramicCalc = null;
+
+    function onTileSizeChange() {
+      const size = document.getElementById("tileSize").value;
+      const boxInput = document.getElementById("boxCoverage");
+      // قيم افتراضية شائعة حسب المقاس مع بقاء الحقل قابلاً للتعديل الحر
+      const defaultCoverages = {
+        "60×60": 1.44,
+        "80×80": 1.92,
+        "60×120": 1.44,
+        "30×60": 1.44
+      };
+      if (defaultCoverages[size]) {
+        boxInput.value = defaultCoverages[size];
+      }
+      calculateCeramic();
+    }
+
+    function calculateCeramic() {
+      const length = parseFloat(document.getElementById("roomLength").value) || 0;
+      const width = parseFloat(document.getElementById("roomWidth").value) || 0;
+      const tileSize = document.getElementById("tileSize").value;
+      const boxCoverage = parseFloat(document.getElementById("boxCoverage").value) || 1.44;
+
+      const netArea = Math.max(0, length * width);
+      const wasteArea = netArea * 0.1;
+      const totalArea = netArea + wasteArea;
+      const boxes = boxCoverage > 0 ? Math.ceil(totalArea / boxCoverage) : 0;
+
+      document.getElementById("cerNetArea").textContent = `${netArea.toFixed(2)} م²`;
+      document.getElementById("cerWasteArea").textContent = `${wasteArea.toFixed(2)} م²`;
+      document.getElementById("cerTotalArea").textContent = `${totalArea.toFixed(2)} م²`;
+      document.getElementById("cerBoxesCount").textContent = `${boxes} كرتون`;
+
+      lastCeramicCalc = { length, width, tileSize, boxCoverage, netArea, totalArea, boxes };
+    }
+
+    function addCeramicToCart() {
+      calculateCeramic();
+      if (!lastCeramicCalc || lastCeramicCalc.totalArea <= 0) {
+        showToast("يرجى إدخال طول وعرض صحيحين أولاً.");
+        return;
+      }
+
+      const c = lastCeramicCalc;
+      const item = {
+        id: `CALC-CER-${Date.now()}`,
+        sku: `CALC-CER-${c.tileSize.replace("×", "x")}`,
+        name: `طلب كمية سيراميك/بورسلان مقاس ${c.tileSize} سم`,
+        category: "حاسبة السيراميك",
+        qty: c.boxes,
+        unit: "كرتون",
+        details: `أبعاد الغرفة: ${c.length}×${c.width}م | الصافي: ${c.netArea.toFixed(2)} م² | الإجمالي (+10% هدر): ${c.totalArea.toFixed(2)} م² | الكرتون: ${c.boxCoverage} م²`
+      };
+
+      cart.push(item);
+      saveCartAndRender();
+      closeModal("ceramicModal");
+      showToast("تمت إضافة حساب السيراميك إلى قائمة التسعير ✓");
+    }
+
+    /* =========================================================================
+       الحاسبة الثانية: حاسبة الطاقة الشمسية الذكية
+       ========================================================================= */
+    let lastSolarCalc = null;
+
+    function renderSolarAppliances() {
+      const list = document.getElementById("solarAppliancesList");
+      list.innerHTML = SOLAR_APPLIANCES.map(
+        (app, idx) => `
+          <div class="appliance-row">
+            <div class="appliance-info">
+              <strong>${app.name}</strong>
+              <span>الاستطاعة التقريبية: ${app.watts} واط</span>
+            </div>
+            <div class="stepper">
+              <button class="stepper-btn" onclick="updateApplianceCount(${idx}, -1)" aria-label="إنقاص">-</button>
+              <span class="stepper-val" id="app-count-${idx}">${app.count}</span>
+              <button class="stepper-btn" onclick="updateApplianceCount(${idx}, 1)" aria-label="زيادة">+</button>
+            </div>
+          </div>
+        `
+      ).join("");
+    }
+
+    function updateApplianceCount(index, delta) {
+      SOLAR_APPLIANCES[index].count = Math.max(0, SOLAR_APPLIANCES[index].count + delta);
+      document.getElementById(`app-count-${index}`).textContent = SOLAR_APPLIANCES[index].count;
+      calculateSolar();
+    }
+
+    function calculateSolar() {
+      const totalWatts = SOLAR_APPLIANCES.reduce((sum, a) => sum + a.watts * a.count, 0);
+
+      if (totalWatts === 0) {
+        document.getElementById("solarTotalWatts").textContent = "0 واط";
+        document.getElementById("solarInverter").textContent = "اختر جهازاً واحداً على الأقل";
+        document.getElementById("solarPanels").textContent = "—";
+        document.getElementById("solarBatteries").textContent = "—";
+        lastSolarCalc = null;
+        return;
+      }
+
+      // اقتراح قدرة الإنفرتر بهامش أمان ~35% مع التقريب للقدرات القياسية المتوفرة بالسوق
+      const requiredInverterW = totalWatts * 1.35;
+      const standardInvertersKW = [1.5, 3, 5.5, 8, 10, 12, 15];
+      let inverterKW = standardInvertersKW.find((kw) => kw * 1000 >= requiredInverterW);
+      if (!inverterKW) inverterKW = Math.ceil(requiredInverterW / 1000);
+
+      // حساب عدد الألواح 550 واط (تغطية الحمل النهاري + طاقة شحن البطاريات بمعامل كفاءة فعلي ~75%)
+      const panelsCount = Math.max(2, Math.ceil((totalWatts * 1.45) / (550 * 0.75)));
+
+      // اقتراح سعة البطاريات المناسبة للنظام
+      let batterySuggestion = "";
+      if (inverterKW <= 1.5) {
+        batterySuggestion = "1 بطارية 12V / 200Ah (أو ليثيوم 12V 100Ah)";
+      } else if (inverterKW <= 3) {
+        batterySuggestion = "بطارية ليثيوم 24V / 100Ah (2.56 kWh) أو 2 أنبوبية 200Ah";
+      } else if (inverterKW <= 5.5) {
+        batterySuggestion = "بطارية ليثيوم 48V / 100Ah (5.12 kWh) أو 4 أنبوبية 200Ah";
+      } else if (inverterKW <= 8) {
+        batterySuggestion = "2 بطارية ليثيوم 48V / 100Ah (10.24 kWh)";
+      } else {
+        batterySuggestion = `${Math.ceil(inverterKW / 4)} بطاريات ليثيوم 48V / 100Ah (${(Math.ceil(inverterKW / 4) * 5.12).toFixed(1)} kWh)`;
+      }
+
+      document.getElementById("solarTotalWatts").textContent = `${totalWatts.toLocaleString("ar-EG")} واط`;
+      document.getElementById("solarInverter").textContent = `${inverterKW} كيلوواط`;
+      document.getElementById("solarPanels").textContent = `${panelsCount} ألواح (550W)`;
+      document.getElementById("solarBatteries").textContent = batterySuggestion;
+
+      const selectedList = SOLAR_APPLIANCES
+        .filter((a) => a.count > 0)
+        .map((a) => `${a.name} ×${a.count}`)
+        .join("، ");
+
+      lastSolarCalc = {
+        totalWatts,
+        inverterKW,
+        panelsCount,
+        batterySuggestion,
+        selectedList
+      };
+    }
+
+    function addSolarToCart() {
+      calculateSolar();
+      if (!lastSolarCalc) {
+        showToast("يرجى اختيار جهاز واحد على الأقل لحساب المنظومة.");
+        return;
+      }
+
+      const s = lastSolarCalc;
+      const item = {
+        id: `CALC-SOL-${Date.now()}`,
+        sku: `SOL-SYS-${s.inverterKW}KW`,
+        name: `منظومة طاقة شمسية مقترحة (${s.inverterKW} كيلوواط)`,
+        category: "حاسبة الطاقة الشمسية",
+        qty: 1,
+        unit: "منظومة",
+        details: `الأحمال: ${s.totalWatts}W (${s.selectedList}) | الإنفرتر: ${s.inverterKW}kW | الألواح: ${s.panelsCount} لوح 550W | البطاريات: ${s.batterySuggestion}`
+      };
+
+      cart.push(item);
+      saveCartAndRender();
+      closeModal("solarModal");
+      showToast("تمت إضافة المنظومة المقترحة إلى قائمة التسعير ✓");
+    }
+
+    /* =========================================================================
+       إدارة سلة طلب التسعير وإرسال رسالة واتساب
+       ========================================================================= */
+    function addProductToCart(filteredIndex) {
+      const product = filteredProducts[filteredIndex];
+      if (!product) return;
+
+      const qtyEl = document.getElementById(`qty-${filteredIndex}`);
+      const qty = Math.max(1, parseInt(qtyEl ? qtyEl.value : "1", 10) || 1);
+
+      const existing = cart.find((c) => c.sku === product.sku && !c.id.startsWith("CALC-"));
+      if (existing) {
+        existing.qty += qty;
+      } else {
+        cart.push({
+          id: `PRD-${product.sku}-${Date.now()}`,
+          sku: product.sku,
+          name: product.name,
+          category: product.category,
+          qty: qty,
+          unit: "قطعة",
+          details: ""
+        });
+      }
+
+      saveCartAndRender();
+      showToast(`تمت إضافة "${product.name}" (الكمية: ${qty}) لقائمة التسعير ✓`);
+    }
+
+    function updateCartItemQty(index, newQty) {
+      const val = Math.max(1, parseInt(newQty, 10) || 1);
+      if (cart[index]) {
+        cart[index].qty = val;
+        saveCartAndRender();
+      }
+    }
+
+    function removeCartItem(index) {
+      cart.splice(index, 1);
+      saveCartAndRender();
+    }
+
+    function clearCart() {
+      if (cart.length === 0) return;
+      if (confirm("هل أنت متأكد من تفريغ قائمة طلب التسعير بالكامل؟")) {
+        cart = [];
+        saveCartAndRender();
+        showToast("تم تفريغ قائمة التسعير.");
+      }
+    }
+
+    function saveCartAndRender() {
+      try {
+        localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+      } catch (e) {}
+      renderCart();
+    }
+
+    function loadCartFromStorage() {
+      try {
+        const saved = localStorage.getItem(CART_STORAGE_KEY);
+        if (saved) cart = JSON.parse(saved);
+      } catch (e) {
+        cart = [];
+      }
+      renderCart();
+    }
+
+    function renderCart() {
+      const badge = document.getElementById("cartCountBadge");
+      const container = document.getElementById("cartItemsContainer");
+
+      badge.textContent = cart.length;
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div style="text-align:center; padding:30px 10px; color:var(--dark-500);">
+            <div style="font-size:2rem; margin-bottom:6px;">📋</div>
+            <strong>قائمة التسعير فارغة حالياً</strong>
+            <p style="font-size:0.86rem; margin-top:4px;">أضف المنتجات من الكتالوج أو استخدم الحاسبات الذكية.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = cart
+        .map(
+          (item, idx) => `
+          <div class="cart-item">
+            <div class="cart-item-top">
+              <div>
+                <div class="cart-item-title">${escapeHtml(item.name)}</div>
+                <div class="cart-item-meta">الكود: ${escapeHtml(item.sku)} | القسم: ${escapeHtml(item.category)}</div>
+              </div>
+              <button class="remove-item-btn" onclick="removeCartItem(${idx})">حذف</button>
+            </div>
+            ${item.details ? `<div class="cart-item-meta" style="color:var(--petrol-700);">${escapeHtml(item.details)}</div>` : ""}
+            <div class="cart-item-bottom">
+              <span style="font-size:0.84rem; font-weight:700; color:var(--dark-700);">الكمية (${escapeHtml(item.unit || "قطعة")}):</span>
+              <input
+                type="number"
+                class="qty-input"
+                style="width:74px; padding:4px 8px;"
+                min="1"
+                value="${item.qty}"
+                onchange="updateCartItemQty(${idx}, this.value)"
+              />
+            </div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function sendWhatsAppQuote() {
+      if (cart.length === 0) {
+        showToast("يرجى إضافة منتج واحد على الأقل قبل إرسال الطلب.");
+        return;
+      }
+
+      const custName = document.getElementById("custName").value.trim();
+      const custCity = document.getElementById("custCity").value.trim();
+      const custNotes = document.getElementById("custNotes").value.trim();
+
+      if (!custName || !custCity) {
+        showToast("يرجى كتابة الاسم والمدينة لإرسال طلب التسعير.");
+        return;
+      }
+
+      let message = `مرحباً *معرض البناء والطاقة الحديث* 👋\n`;
+      message += `أرغب في الحصول على عرض سعر للأصناف التالية:\n`;
+      message += `━━━━━━━━━━━━━━━━━━━━\n`;
+
+      cart.forEach((item, index) => {
+        message += `*${index + 1}. ${item.name}*\n`;
+        message += `   • الكود: ${item.sku}\n`;
+        message += `   • الكمية: ${item.qty} ${item.unit || "قطعة"}\n`;
+        if (item.details) {
+          message += `   • التفاصيل: ${item.details}\n`;
+        }
+        message += `\n`;
+      });
+
+      message += `━━━━━━━━━━━━━━━━━━━━\n`;
+      message += `👤 *الاسم:* ${custName}\n`;
+      message += `📍 *المدينة/العنوان:* ${custCity}\n`;
+      if (custNotes) {
+        message += `📝 *ملاحظات:* ${custNotes}\n`;
+      }
+
+      const encoded = encodeURIComponent(message);
+      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encoded}`;
+      window.open(waUrl, "_blank");
+    }
+
+    /* =========================================================================
+       أدوات مساعدة للواجهة
+       ========================================================================= */
+    function openModal(id) {
+      document.getElementById(id).classList.add("open");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function toggleDrawer(show) {
+      const drawer = document.getElementById("quoteDrawer");
+      const backdrop = document.getElementById("drawerBackdrop");
+      if (show) {
+        drawer.classList.add("open");
+        backdrop.classList.add("open");
+      } else {
+        drawer.classList.remove("open");
+        backdrop.classList.remove("open");
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(text) {
+      const toast = document.getElementById("toast");
+      toast.textContent = text;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 3000);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+  </script>
+</body>
+</html>
